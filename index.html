@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Коммерческое предложение — ZEVS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/kp.css">
+</head>
+<body>
+
+<div class="kp-toolbar no-print">
+    <span>Кликните по полям с данными — текст редактируется</span>
+    <button type="button" id="btn-save-pdf">Сохранить PDF</button>
+    <button type="button" class="kp-toolbar--ghost" onclick="window.print()">Печать…</button>
+    <button type="button" class="kp-toolbar--ghost" onclick="addPriceRow()">+ строка в смете</button>
+</div>
+
+<article class="kp-page" id="kp-document">
+    <div class="kp-inner">
+
+        <!-- 1. HERO -->
+        <header class="kp-hero">
+            <div>
+                <a class="kp-logo" href="https://zevs.ltd/" aria-label="ЗЕВС — zevs.ltd">
+                    <div class="kp-logo-vortex" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="90 150 640 670" width="80" height="79" focusable="false">
+                            <defs>
+                                <linearGradient id="kp-logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6B9E1F"/>
+                                    <stop offset="35%" stop-color="#A3D044"/>
+                                    <stop offset="75%" stop-color="#C4E86B"/>
+                                    <stop offset="100%" stop-color="#E0F298"/>
+                                </linearGradient>
+                                <mask id="kp-logo-mask">
+                                    <rect x="0" y="0" width="1024" height="1014" fill="#fff"/>
+                                    <rect x="0" y="0" width="1024" height="70" fill="#000"/>
+                                    <rect x="0" y="950" width="1024" height="64" fill="#000"/>
+                                    <rect x="0" y="0" width="70" height="1014" fill="#000"/>
+                                    <rect x="954" y="0" width="70" height="1014" fill="#000"/>
+                                    <g transform="translate(0,1014) scale(0.1,-0.1)" fill="#000" stroke="none">
+                                        <path d="M669 9702 c-39 -20 -62 -41 -84 -77 l-30 -48 0 -4481 0 -4481 22 -41 c26 -48 70 -88 121 -109 30 -13 596 -15 4504 -15 l4468 0 -22 30 c-12 17 -25 30 -30 30 -20 0 -23 -2 -20 -18 2 -15 1 -15 -9 1 -7 11 -7 22 -1 30 11 15 12 47 0 47 -4 0 -8 -4 -8 -9 0 -6 -9 -8 -20 -6 -12 2 -18 0 -15 -6 4 -5 10 -7 15 -4 12 7 19 -20 9 -36 -8 -13 -13 -6 -10 13 0 4 -5 5 -13 2 -7 -3 -20 1 -27 8 -8 7 -23 15 -34 16 -28 5 -28 7 5 19 23 9 28 8 23 0 -4 -7 21 12 55 41 34 30 62 59 62 64 0 6 7 7 16 4 10 -4 15 0 13 12 -3 32 1 43 13 36 8 -5 9 -2 5 9 -3 10 -2 17 3 17 5 0 7 8 4 18 -5 16 -5 16 6 -1 6 -9 8 -22 5 -27 -3 -6 -1 -10 6 -10 9 0 9 -3 -1 -14 -6 -8 -19 -12 -28 -9 -12 3 -14 2 -4 -4 7 -5 11 -16 9 -24 -2 -8 -2 -11 0 -6 3 4 9 4 15 1 5 -3 8 2 6 11 -2 10 3 20 11 23 9 3 11 -1 8 -14 -4 -11 -8 -32 -11 -49 -4 -23 -3 -21 7 8 7 21 16 35 19 31 4 -4 3 -15 -3 -26 -13 -24 -5 -35 14 -19 11 9 17 8 27 -4 17 -20 114 -75 133 -75 8 0 22 18 31 40 15 37 16 425 16 4498 l0 4457 -24 51 c-27 58 -72 97 -131 113 -29 8 -1321 11 -4556 11 l-4517 0 -53 -28z m3517 -2687 c353 -61 632 -259 774 -550 78 -159 95 -232 94 -410 0 -133 -3 -160 -27 -236 -14 -48 -38 -113 -52 -145 -66 -149 -218 -329 -367 -434 -76 -54 -187 -115 -194 -107 -3 3 17 21 43 40 68 51 174 161 222 233 131 195 197 456 171 676 -17 146 -44 239 -104 363 -143 290 -399 487 -741 569 l-60 14 76 1 c42 1 116 -6 165 -14z m633 -61 c362 -121 613 -372 702 -704 19 -69 23 -111 23 -225 0 -121 -3 -153 -26 -237 -64 -229 -212 -435 -411 -570 -125 -85 -313 -158 -442 -173 l-50 -5 53 19 c206 77 386 220 503 399 68 104 104 182 136 298 26 91 28 113 28 274 0 137 -4 189 -18 240 -82 297 -265 525 -539 670 -51 27 -87 50 -79 50 7 0 61 -16 120 -36z m-1064 -173 c269 -55 500 -229 633 -476 115 -214 141 -491 71 -755 -23 -86 -105 -258 -149 -310 l-29 -35 35 92 c55 147 67 213 68 358 2 300 -96 531 -310 735 -119 113 -223 179 -364 231 -132 48 -211 61 -360 62 -141 1 -240 -17 -360 -62 -30 -11 -56 -19 -58 -16 -5 5 58 45 123 77 94 48 236 92 355 111 73 12 261 5 345 -12z m-353 -236 c347 -90 607 -347 699 -691 24 -88 37 -310 23 -391 l-8 -48 -8 75 c-12 117 -37 207 -83 307 -54 116 -90 168 -184 266 -95 100 -171 154 -302 217 -181 86 -354 118 -544 100 -139 -14 -234 -39 -360 -99 -123 -58 -213 -122 -305 -215 -35 -36 -66 -63 -68 -61 -10 9 111 175 173 238 154 155 316 250 520 303 131 34 316 34 447 -1z m-262 -414 c226 -50 441 -188 580 -372 64 -86 145 -241 156 -299 5 -30 -2 -22 -47 49 -107 172 -278 310 -475 384 -146 55 -187 62 -374 61 -161 0 -182 -3 -265 -28 -345 -104 -599 -339 -722 -669 l-34 -92 6 86 c10 162 74 340 176 491 141 208 381 358 639 401 75 13 280 5 360 -12z m-50 -422 c135 -16 237 -46 345 -99 94 -46 221 -128 212 -136 -2 -2 -28 7 -58 20 -376 166 -796 106 -1112 -160 -321 -270 -447 -718 -312 -1109 19 -56 -40 52 -70 129 -148 367 -96 742 141 1028 162 197 445 326 734 337 20 0 74 -4 120 -10z m369 -361 l66 -12 -111 -12 c-190 -20 -339 -72 -485 -169 -244 -163 -407 -435 -440 -737 -33 -299 104 -658 328 -858 32 -27 53 -50 47 -50 -17 0 -129 72 -197 127 -168 138 -295 328 -348 524 -31 114 -36 299 -11 419 79 382 380 674 782 760 100 22 274 25 369 8z m101 -262 c-307 -109 -535 -360 -622 -683 -29 -112 -29 -286 0 -407 24 -96 90 -245 143 -323 70 -103 211 -233 322 -298 26 -15 46 -29 44 -31 -8 -8 -135 39 -207 77 -489 255 -655 833 -365 1269 51 77 141 172 219 230 140 105 352 186 491 189 39 1 38 0 -25 -23z"/>
+                                    </g>
+                                </mask>
+                            </defs>
+                            <rect width="1024" height="1014" fill="url(#kp-logo-grad)" mask="url(#kp-logo-mask)"/>
+                        </svg>
+                    </div>
+                    <div class="kp-logo-word" aria-hidden="true"><span>З</span><span>Е</span><span>в</span><span>С</span></div>
+                </a>
+                <h1 class="kp-hero-title">Коммерческое предложение</h1>
+                <p class="kp-hero-sub">Профессиональная санитарная обработка объектов</p>
+                <div class="kp-hero-tags">
+                    <span>Дезинсекция</span>
+                    <span>Дератизация</span>
+                    <span>Дезинфекция</span>
+                </div>
+            </div>
+            <aside class="kp-meta">
+                <div class="kp-meta-row">
+                    <span class="kp-meta-label">Дата</span>
+                    <span class="kp-meta-val" contenteditable="true" data-placeholder="дд.мм.гггг">20.05.2026</span>
+                </div>
+                <div class="kp-meta-row">
+                    <span class="kp-meta-label">№ КП</span>
+                    <span class="kp-meta-val" contenteditable="true" data-placeholder="КП-000">КП-0426</span>
+                </div>
+                <div class="kp-meta-row">
+                    <span class="kp-meta-label">Менеджер</span>
+                    <span class="kp-meta-val" contenteditable="true" data-placeholder="ФИО">Иванов А.С.</span>
+                </div>
+                <div class="kp-meta-row">
+                    <span class="kp-meta-label">Телефон</span>
+                    <span class="kp-meta-val" contenteditable="true" data-placeholder="+7 …">+7 (812) 000-00-00</span>
+                </div>
+                <div class="kp-meta-row">
+                    <span class="kp-meta-label">Email</span>
+                    <span class="kp-meta-val" contenteditable="true" data-placeholder="email">info@zevs.ltd</span>
+                </div>
+            </aside>
+        </header>
+
+        <!-- 2. ОБЪЕКТ -->
+        <section>
+            <p class="kp-sec-label">Объект</p>
+            <p class="kp-sec-title">Информация о заказчике и объекте</p>
+            <div class="kp-object-grid">
+                <div class="kp-card">
+                    <div class="kp-card-label">Заказчик</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="Наименование">ООО «Название компании»</div>
+                </div>
+                <div class="kp-card">
+                    <div class="kp-card-label">Объект</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="Тип объекта">Ресторан / склад / производство</div>
+                </div>
+                <div class="kp-card">
+                    <div class="kp-card-label">Адрес</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="Адрес">г. Санкт-Петербург, ул. Примерная, 1</div>
+                </div>
+                <div class="kp-card">
+                    <div class="kp-card-label">Площадь</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="м²">450 м²</div>
+                </div>
+                <div class="kp-card">
+                    <div class="kp-card-label">Вид обработки</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="Виды работ">Дезинсекция, дератизация</div>
+                </div>
+                <div class="kp-card">
+                    <div class="kp-card-label">Срок выполнения</div>
+                    <div class="kp-card-val" contenteditable="true" data-placeholder="Срок">в течение 3 рабочих дней</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3–4. РИСКИ + РЕШЕНИЕ -->
+        <div class="kp-mid">
+            <section class="kp-alert">
+                <p class="kp-alert-title">Несвоевременная санитарная обработка может привести к:</p>
+                <ul class="kp-alert-list">
+                    <li>жалобам гостей и арендаторов</li>
+                    <li>предписаниям контролирующих органов</li>
+                    <li>распространению вредителей и инфекций</li>
+                    <li>репутационным и финансовым рискам</li>
+                </ul>
+            </section>
+            <section>
+                <p class="kp-sec-label">Решение</p>
+                <p class="kp-sec-title">Наше решение для вашего объекта</p>
+                <div class="kp-solution-grid">
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <span class="kp-sol-text">Сертифицированные препараты</span>
+                    </div>
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+                        <span class="kp-sol-text">Работа по СанПиН</span>
+                    </div>
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+                        <span class="kp-sol-text">Фотоотчёт по этапам</span>
+                    </div>
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                        <span class="kp-sol-text">Без остановки объекта</span>
+                    </div>
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83"/></svg></div>
+                        <span class="kp-sol-text">Гарантийное сопровождение</span>
+                    </div>
+                    <div class="kp-sol">
+                        <div class="kp-sol-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+                        <span class="kp-sol-text">Закрывающие документы</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 5. СМЕТА -->
+        <section class="kp-pricing-wrap">
+            <p class="kp-sec-label">Смета</p>
+            <p class="kp-sec-title">Состав работ и стоимость</p>
+            <table class="kp-table" id="price-table">
+                <thead>
+                    <tr>
+                        <th>Вид работ</th>
+                        <th>Объём</th>
+                        <th>Стоимость</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td contenteditable="true" data-placeholder="Вид работ">Дезинсекция (обработка помещений)</td>
+                        <td contenteditable="true" data-placeholder="Объём">450 м²</td>
+                        <td contenteditable="true" data-placeholder="₽">28 500 ₽</td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true" data-placeholder="Вид работ">Дератизация (приманочные станции)</td>
+                        <td contenteditable="true" data-placeholder="Объём">12 шт.</td>
+                        <td contenteditable="true" data-placeholder="₽">8 400 ₽</td>
+                    </tr>
+                    <tr>
+                        <td contenteditable="true" data-placeholder="Вид работ">Выезд специалиста</td>
+                        <td contenteditable="true" data-placeholder="Объём">1 выезд</td>
+                        <td contenteditable="true" data-placeholder="₽">включено</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="kp-total">
+                <span class="kp-total-label">Итого по предложению</span>
+                <span class="kp-total-val" contenteditable="true" data-placeholder="Сумма">36 900 <small>₽</small></span>
+            </div>
+        </section>
+
+        <!-- 6–7. ДОВЕРИЕ + CTA -->
+        <div class="kp-bottom">
+            <section>
+                <p class="kp-sec-label">Почему ZEVS</p>
+                <p class="kp-sec-title">Работаем как федеральный B2B-сервис</p>
+                <ul class="kp-trust-list">
+                    <li>Официальная работа по договору</li>
+                    <li>Опыт с коммерческими объектами</li>
+                    <li>Профессиональное оборудование</li>
+                    <li>Контроль качества на объекте</li>
+                    <li>Соблюдение СанПиН и регламентов</li>
+                    <li>Гарантийное сопровождение</li>
+                </ul>
+            </section>
+            <section class="kp-cta">
+                <p class="kp-cta-text">Готовы согласовать дату выезда и закрепить специалиста за вашим объектом.</p>
+                <span class="kp-cta-btn">Связаться с менеджером</span>
+                <div class="kp-cta-contacts">
+                    <span contenteditable="true" data-placeholder="Телефон">+7 (812) 000-00-00</span><br>
+                    <span contenteditable="true" data-placeholder="Email">info@zevs.ltd</span><br>
+                    <a href="https://zevs.ltd/" contenteditable="true">zevs.ltd</a>
+                </div>
+            </section>
+        </div>
+
+        <p class="kp-footer-line">ZEVS · Санкт-Петербург и Ленинградская область · Дезинфекция · Дезинсекция · Дератизация</p>
+    </div>
+</article>
+
+<script src="js/html2pdf.bundle.min.js"></script>
+<script>
+function addPriceRow() {
+    var tbody = document.querySelector('#price-table tbody');
+    var tr = document.createElement('tr');
+    tr.innerHTML =
+        '<td contenteditable="true" data-placeholder="Вид работ">Новая позиция</td>' +
+        '<td contenteditable="true" data-placeholder="Объём">—</td>' +
+        '<td contenteditable="true" data-placeholder="₽">0 ₽</td>';
+    tbody.appendChild(tr);
+    tr.querySelector('td').focus();
+}
+
+function getPdfFileName() {
+    var num = document.querySelector('.kp-meta-val[data-placeholder="КП-000"]');
+    var raw = num && num.textContent ? num.textContent.trim() : '';
+    var safe = raw.replace(/[^\w\u0400-\u04FF.-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+    return 'ZEVS-KP-' + (safe || 'document') + '.pdf';
+}
+
+var KP_A4_WIDTH_PX = 794;
+
+function endPdfExport(el) {
+    el.classList.remove('kp-pdf-export');
+    document.body.classList.remove('kp-pdf-exporting');
+}
+
+function savePdf() {
+    if (typeof html2pdf === 'undefined') {
+        alert('Не найден файл js/html2pdf.bundle.min.js в папке с КП. Скопируйте папку js вместе с index.html.');
+        return;
+    }
+
+    var btn = document.getElementById('btn-save-pdf');
+    var el = document.getElementById('kp-document');
+    var label = btn.textContent;
+
+    btn.disabled = true;
+    btn.textContent = 'Формируем PDF…';
+
+    el.classList.add('kp-pdf-export');
+    document.body.classList.add('kp-pdf-exporting');
+
+    var canvasOpt = {
+        scale: 2,
+        useCORS: true,
+        allowTaint: true,
+        logging: false,
+        backgroundColor: '#ffffff',
+        width: KP_A4_WIDTH_PX,
+        windowWidth: KP_A4_WIDTH_PX,
+        scrollX: 0,
+        scrollY: 0,
+        x: 0,
+        y: 0,
+        onclone: function (doc) {
+            var page = doc.getElementById('kp-document');
+            if (page) {
+                page.classList.add('kp-pdf-export');
+                page.style.width = KP_A4_WIDTH_PX + 'px';
+                page.style.maxWidth = KP_A4_WIDTH_PX + 'px';
+                page.style.margin = '0';
+                page.style.boxShadow = 'none';
+            }
+            doc.body.style.background = '#fff';
+            doc.body.style.margin = '0';
+            var toolbar = doc.querySelector('.kp-toolbar');
+            if (toolbar) toolbar.style.display = 'none';
+        }
+    };
+
+    var worker = html2pdf().set({
+        margin: 0,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: canvasOpt,
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+    }).from(el);
+
+    var fontsReady = document.fonts && document.fonts.ready
+        ? document.fonts.ready
+        : Promise.resolve();
+
+    fontsReady.then(function () {
+        return new Promise(function (resolve) {
+            requestAnimationFrame(function () { requestAnimationFrame(resolve); });
+        });
+    }).then(function () {
+        return worker.save(getPdfFileName());
+    }).then(function () {
+        endPdfExport(el);
+        btn.disabled = false;
+        btn.textContent = label;
+    }).catch(function (err) {
+        console.error(err);
+        endPdfExport(el);
+        btn.disabled = false;
+        btn.textContent = label;
+        alert('Не удалось сохранить PDF. Попробуйте кнопку «Печать…» → «Сохранить как PDF».');
+    });
+}
+
+document.getElementById('btn-save-pdf').addEventListener('click', function () {
+    window.print();
+});
+</script>
+</body>
+</html>
